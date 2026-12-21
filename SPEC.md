@@ -9,7 +9,7 @@ Status válidos: `proposta`, `aceita`, `rejeitada`, `substituida`, `obsoleta`.
 | # | Situação | Problema | Alerta |
 |---|---|---|---|
 | 1 | registro completo e em dia | (nada) | não |
-| 2 | falta um campo ou uma seção (ou ela está vazia) | `campo_faltando` | sim |
+| 2 | falta um campo ou uma seção, ela está vazia ou ainda tem o texto do modelo | `campo_faltando` | sim |
 | 3 | a seção de alternativas está vazia ou diz "nenhuma" | `sem_alternativa` | sim |
 | 4 | status fora da lista | `status_invalido` | sim |
 | 5 | diz `Substitui: NNNN` e o NNNN não existe | `substituicao_sem_origem` | sim |

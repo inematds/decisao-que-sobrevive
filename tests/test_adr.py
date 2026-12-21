@@ -36,6 +36,11 @@ class Spec(unittest.TestCase):
     def test_2b_secao_vazia(self):
         self.assertEqual(classes(**{"0001_x": reg(ctx="")}), ["campo_faltando"])
 
+    def test_2c_texto_do_modelo_nao_preenchido(self):
+        p = Pasta()
+        adr.novo(p.d, "Algo", "Ana", hoje=HOJE)
+        self.assertEqual({x["classe"] for x in adr.conferir(p.d, {}, HOJE)}, {"campo_faltando"})
+
     def test_3_sem_alternativa(self):
         self.assertEqual(classes(**{"0001_x": reg(alt="Nenhuma.")}), ["sem_alternativa"])
         self.assertEqual(classes(**{"0001_x": reg(alt="- ")}), ["sem_alternativa"])

@@ -35,7 +35,7 @@ Descarga https://github.com/inematds/decisao-que-sobrevive, ejecuta las pruebas 
 ## El proceso, de principio a fin
 
 1. ⚙️ Descargar: `git clone https://github.com/inematds/decisao-que-sobrevive && cd decisao-que-sobrevive`
-2. ⚙️ Comprobar que funciona: `python3 -m unittest discover -s tests` (16 pruebas)
+2. ⚙️ Comprobar que funciona: `python3 -m unittest discover -s tests` (17 pruebas)
 3. ⚙️ Ejecutar el ejemplo: `python3 adr.py conferir exemplo/decisoes --config config.json --hoje 2027-06-01` (6 problemas en 6 registros; `--hoje` fija la fecha para que el resultado no cambie)
 4. 🧠 Registrar tu primera decisión: `python3 adr.py novo "Título da decisão" --pasta decisoes --responsavel "Seu nome"` y completar el archivo creado
 5. 🧠 ¿Cambió una decisión anterior? `python3 adr.py novo "Novo título" --pasta decisoes --substitui 0001` (el 0001 pasa a `substituida`)
@@ -47,7 +47,7 @@ Descarga https://github.com/inematds/decisao-que-sobrevive, ejecuta las pruebas 
 
 ## Límites
 
-- Se probó únicamente con los registros de ejemplo y casos escritos a mano (16 pruebas). No se ha probado con un equipo real.
+- Se probó únicamente con los registros de ejemplo y casos escritos a mano (17 pruebas). No se ha probado con un equipo real.
 - Comprueba la estructura del registro (campos, alternativas, sustitución, fecha de revisión), no si la decisión es buena.
 - No lee tu código ni sabe si se siguió la decisión.
 - No sustituye la conversación ni la gobernanza: ayuda a recordar el porqué.

@@ -23,7 +23,7 @@ decisao-que-sobrevive/
 ├── adr.py                  o programa: novo, conferir, indice
 ├── config.json             quantos dias até pedir revisão
 ├── exemplo/decisoes/       seis registros inventados (um completo, cinco com defeito de propósito)
-├── tests/test_adr.py       16 testes
+├── tests/test_adr.py       17 testes
 └── README.md, FOCO.md, LICENSE, guia/
 ```
 
@@ -33,9 +33,9 @@ decisao-que-sobrevive/
 2. 🧠 **Escreva a especificação primeiro.** Crie `SPEC.md` com uma tabela: situação, problema, alerta. As oito linhas do repositório são o modelo. Conferência: cada linha descreve uma situação em uma frase.
 3. 🤖 **Peça os registros de exemplo.** Prompt para o Claude Code ou o Codex: `Crie exemplo/decisoes com seis registros NNNN-titulo.md de uma loja fictícia, com os campos Status, Data, Responsável e as seções Contexto, Decisão, Alternativas consideradas, Consequências. Um completo; os outros com um defeito cada, de forma que as regras da SPEC.md disparem (sem alternativa, status inválido e responsável faltando, substituição sem marca, substituição sem origem, aceita há muito tempo sem revisão).` Conferência: `ls exemplo/decisoes | wc -l` → 6.
 4. 🤖 **Peça os testes antes do código.** Prompt: `Leia a SPEC.md e escreva tests/test_adr.py com unittest: um teste por linha da tabela, mais um que roda o exemplo inteiro.` Conferência: `python3 -m unittest discover -s tests` falha, porque o `adr.py` ainda não existe. É esperado.
-5. 🤖 **Peça o programa.** Prompt: `Escreva adr.py só com a biblioteca padrão, com os subcomandos novo, conferir e indice, como diz a SPEC.md. Código de saída 1 se houver problema; --ao-avisar roda um comando por problema com $ARQUIVO, $CLASSE e $NUMERO; --hoje fixa a data.` O arquivo pronto está em `adr.py` neste repositório. Conferência: `python3 -m unittest discover -s tests` → `Ran 16 tests ... OK`.
+5. 🤖 **Peça o programa.** Prompt: `Escreva adr.py só com a biblioteca padrão, com os subcomandos novo, conferir e indice, como diz a SPEC.md. Código de saída 1 se houver problema; --ao-avisar roda um comando por problema com $ARQUIVO, $CLASSE e $NUMERO; --hoje fixa a data.` O arquivo pronto está em `adr.py` neste repositório. Conferência: `python3 -m unittest discover -s tests` → `Ran 17 tests ... OK`.
 6. 🧠 **Crie o config.json.** Um número: `revisar_apos_dias` (180). Conferência: `python3 adr.py conferir exemplo/decisoes --config config.json --hoje 2027-06-01` → `6 problema(s) em 6 registro(s)`.
-7. 🧠 **Registre uma decisão sua.** `python3 adr.py novo "Usar um banco só" --pasta decisoes --responsavel "Seu nome"`, abra o arquivo e preencha. Conferência: `python3 adr.py conferir decisoes` → aponta o que falta; preenchido, `0 problema(s)`.
+7. 🧠 **Registre uma decisão sua.** `python3 adr.py novo "Usar um banco só" --pasta decisoes --responsavel "Seu nome"`, abra o arquivo e preencha. Conferência: `python3 adr.py conferir decisoes` → aponta que as seções ainda têm o texto do modelo; preenchido, `0 problema(s)`.
 8. ⚙️ **Ligue o aviso.** `python3 adr.py conferir decisoes --ao-avisar 'echo "$CLASSE $ARQUIVO" >> avisos.txt'`. Conferência: `cat avisos.txt` mostra uma linha por problema.
 9. ⚙️ **Gere o índice.** `python3 adr.py indice decisoes`. Conferência: `head decisoes/indice.md` mostra a tabela.
 

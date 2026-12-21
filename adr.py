@@ -7,6 +7,8 @@ STATUS = ["proposta", "aceita", "rejeitada", "substituida", "obsoleta"]
 CAMPOS = ["Status", "Data", "Responsável"]
 SECOES = ["Contexto", "Decisão", "Alternativas consideradas", "Consequências"]
 VAZIO = {"", "-", "nenhuma", "nenhum", "n/a", "na", "nao ha", "não há", "todo", "preencher"}
+MARCAS_MODELO = ["Qual problema ou pressão levou a esta decisão?", "O que ficou decidido, em uma ou duas frases.",
+                 "por que não foi escolhida.", "O que melhora, o que piora e o que passa a ser obrigatório"]
 PADRAO_CFG = {"revisar_apos_dias": 180}
 
 MODELO = """# {num} {titulo}
@@ -109,8 +111,11 @@ def conferir(pasta, cfg=None, hoje=None):
             if not c.get(norm(campo)):
                 p(r, "campo_faltando", "falta o campo %s" % campo)
         for sec in SECOES:
-            if not r["secoes"].get(norm(sec), "").strip():
+            txt = r["secoes"].get(norm(sec), "").strip()
+            if not txt:
                 p(r, "campo_faltando", "falta a seção %s" % sec)
+            elif any(m in txt for m in MARCAS_MODELO):
+                p(r, "campo_faltando", "a seção %s ainda tem o texto do modelo" % sec)
         alt = r["secoes"].get(norm("Alternativas consideradas"), "")
         if alt.strip():
             itens = [re.sub(r"^[-*\d.\s]+", "", l).strip() for l in alt.splitlines()]

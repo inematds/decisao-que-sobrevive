@@ -35,7 +35,7 @@ Download https://github.com/inematds/decisao-que-sobrevive, run the tests and th
 ## The process from start to finish
 
 1. ⚙️ Download the kit: `git clone https://github.com/inematds/decisao-que-sobrevive && cd decisao-que-sobrevive`
-2. ⚙️ Verify that it works: `python3 -m unittest discover -s tests` (16 tests)
+2. ⚙️ Verify that it works: `python3 -m unittest discover -s tests` (17 tests)
 3. ⚙️ Run the example: `python3 adr.py conferir exemplo/decisoes --config config.json --hoje 2027-06-01` (6 issues across 6 records. The `--hoje` option fixes the date so the result stays the same.)
 4. 🧠 Record your first decision: `python3 adr.py novo "Título da decisão" --pasta decisoes --responsavel "Seu nome"` and fill in the generated file
 5. 🧠 Changed an earlier decision? `python3 adr.py novo "Novo título" --pasta decisoes --substitui 0001` (0001 is marked `substituida`)
@@ -47,7 +47,7 @@ Download https://github.com/inematds/decisao-que-sobrevive, run the tests and th
 
 ## Limitations
 
-- Tested only with the example records and hand-written cases (16 tests). It has yet to be tested with a real team.
+- Tested only with the example records and hand-written cases (17 tests). It has yet to be tested with a real team.
 - Checks the structure of the record (fields, alternatives, supersession, and review date). Evaluating the decision requires human judgment.
 - Checking whether the code follows the decision is outside the scope of the kit.
 - Keeping the reasoning on record supports team discussions and governance.
