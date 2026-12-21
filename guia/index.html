@@ -338,7 +338,7 @@
 <li>o índice: uma lista com número, título, situação e data de todas as decisões.</li>
 </ul>
 <p class="mut">Precisa de Python e de uma pasta para os registros. Os exemplos que acompanham o kit são inventados.</p>
-<p class="mut"><strong>Palavras que aparecem aqui:</strong> registro de decisão (em inglês, ADR) é uma página curta que guarda o que foi decidido e por quê; GitHub é o site onde o kit fica guardado; README é o texto de apresentação do kit; playbook é o passo a passo para construir o kit do zero; integração contínua é o robô que confere o trabalho do time toda vez que alguém envia uma mudança.</p>
+<p class="mut"><strong>Palavras que aparecem aqui:</strong> registro de decisão (em inglês, ADR) é uma página curta que guarda o que foi decidido e por quê; GitHub é o site onde o kit fica guardado, e repositório é a pasta do kit lá; Claude Code e Codex são programas de IA que trabalham no seu computador a pedido seu; README é o texto de apresentação do kit; playbook é o passo a passo para construir o kit do zero; integração contínua é o robô que confere o trabalho do time toda vez que alguém envia uma mudança.</p>
 <h2 style="margin-top:44px">A ideia por trás</h2>
 <p class="sub">O argumento é este: escrever código ficou cada vez mais barato com a IA, e as boas decisões continuam caras. Isso é um argumento, não um número medido. O que o kit faz com ele é prático: decidir e lembrar por que decidiu é o trabalho que sobra para quem desenha o sistema, e lembrar é o que um registro faz. O kit não mede se uma decisão é boa; ele garante que ela esteja escrita, com alternativas, e que alguém olhe de novo antes de ficar velha.</p>
 <p class="analogia"><b>Como no dia a dia:</b> a planta de uma casa. A obra pode ser refeita por outra equipe, mas sem a planta ninguém sabe por que a parede está ali, e alguém a derruba por engano.</p>
@@ -382,7 +382,7 @@
 </article>
 <article class="passo">
 <header><span class="n">3</span><h3>Você lê o aviso e decide</h3></header>
-<div class="quem"><span class="tag prog">O programa</span><p>Lista cada problema com o nome do arquivo e sai com erro se houver algum, para que o time possa travar uma mudança. Também gera o índice de todas as decisões.</p></div>
+<div class="quem"><span class="tag prog">O programa</span><p>Lista cada problema com o nome do arquivo e avisa que falhou se houver algum, para que o time possa travar uma mudança. Também gera o índice de todas as decisões.</p></div>
 <div class="quem"><span class="tag">Você</span><p>Corrige o registro, revisa a decisão velha ou marca a antiga como substituída. O kit aponta a forma; quem decide é você.</p></div>
 <p class="porque"><span>Por quê</span> Um aviso sem uma pessoa para agir não muda nada. A decisão continua com quem conhece o sistema.</p>
 </article>
@@ -440,7 +440,7 @@
 <p class="num">Degrau 3</p>
 <h3>Manter vários times no mesmo rumo</h3>
 <p class="bom">Em vez de repetir a decisão em reunião, o time lê o registro e a conferência barra o que foge da forma.</p>
-<p>Fazer vários times evoluírem de forma consistente sem falar com todos o tempo todo exige uma fonte comum. Ponha a pasta de registros no repositório compartilhado e rode a conferência na integração contínua. O programa sai com erro quando há problema, e a mudança não entra até o registro ser corrigido.</p>
+<p>Fazer vários times evoluírem de forma consistente sem falar com todos o tempo todo exige uma fonte comum. Ponha a pasta de registros no repositório compartilhado e rode a conferência na integração contínua. O programa avisa que falhou quando há problema, e a mudança não entra até o registro ser corrigido.</p>
 <p class="analogia"><b>Como no dia a dia:</b> a placa de trânsito. Ninguém combina com cada motorista, mas todos seguem a mesma regra.</p>
 <ul class="chips"><li>pasta compartilhada</li><li>conferência automática</li><li>barra a mudança</li></ul>
 </div>
@@ -524,7 +524,7 @@
 <div class="bloco">
 <h3>Você precisa de</h3>
 <ul class="lista sim">
-<li><div><strong>Um computador com Python 3.12.</strong><span>Python é a linguagem em que o kit foi escrito. Quase sempre já vem no Linux; no Mac e no Windows pode ser preciso instalar, e a sua IA faz isso com o seu sim. Foi testado só com o 3.12, em Linux, em 21/12/2026; versões mais novas devem servir, mas não foram testadas.</span></div></li>
+<li><div><strong>Um computador com Python 3.9 ou mais novo.</strong><span>Python é a linguagem em que o kit foi escrito. Quase sempre já vem no Linux; no Mac e no Windows pode ser preciso instalar, e a sua IA faz isso com o seu sim. Foi testado só com o 3.12, em Linux, em 21/12/2026; as outras versões não foram testadas.</span></div></li>
 <li><div><strong>Uma pasta para os registros.</strong><span>Cada decisão é um arquivo de texto numerado. O kit cria a pasta e os arquivos para você.</span></div></li>
 <li><div><strong>Nada mais.</strong><span>Sem internet, sem conta, sem serviço pago. O kit é grátis.</span></div></li>
 </ul>
@@ -576,7 +576,7 @@
 <h2>Conferido nos testes</h2>
 <div class="numeros">
 <div class="numero"><b>16 de 16</b><span>testes automáticos passando em 21/12/2026: cada regra da especificação, a criação e a substituição de registro, o índice, o aviso por comando e o exemplo completo.</span></div>
-<div class="numero"><b>6 de 6</b><span>problemas que o exemplo fictício produz em seis registros, um de cada tipo, de propósito. O sétimo tipo, número repetido, é coberto por um teste à parte.</span></div>
+<div class="numero"><b>6 em 5</b><span>problemas que o exemplo fictício produz em 5 dos 6 registros, um de cada tipo, de propósito (o sexto registro está completo). O sétimo tipo, número repetido, é coberto por um teste à parte.</span></div>
 <div class="numero"><b>0</b><span>medições sobre a ideia de que o código ficou barato e a decisão cara. É um argumento, apresentado como argumento.</span></div>
 <div class="numero"><b>0</b><span>testes em equipe real. O kit foi provado só com exemplos escritos à mão.</span></div>
 </div>

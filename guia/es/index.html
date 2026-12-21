@@ -331,17 +331,17 @@
 
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">En una frase</p>
-<p class="frase"><strong>Vas a registrar cada decisión importante de tu sistema y explicar por qué la tomaste. Recibirás un aviso si el registro está incompleto, no incluye alternativas o lleva demasiado tiempo sin revisarse.</strong> Este kit gratuito incluye tres cosas:</p>
+<p class="frase"><strong>Vas a registrar cada decisión importante de tu sistema y explicar por qué la tomaste. Recibirás un aviso si al registro le falta información, si no incluye una alternativa o si lleva demasiado tiempo sin revisarse.</strong> Este kit gratuito incluye tres cosas:</p>
 <ul class="tres-j">
-<li>el registro: una plantilla numerada de una página, con el contexto, la decisión, las alternativas y las consecuencias;</li>
-<li>la verificación: detecta registros incompletos, decisiones sin alternativas, reemplazos mal indicados y decisiones antiguas sin revisar;</li>
+<li>el registro: una plantilla numerada de una página con el contexto, la decisión, las alternativas y las consecuencias;</li>
+<li>la verificación: detecta registros incompletos, decisiones sin alternativas, reemplazos mal indicados y decisiones antiguas que siguen sin revisarse;</li>
 <li>el índice: una lista con el número, el título, el estado y la fecha de todas las decisiones.</li>
 </ul>
-<p class="mut">Necesitas Python y una carpeta para guardar los registros. Los ejemplos del kit son inventados.</p>
-<p class="mut"><strong>Palabras que aparecen aquí:</strong> un registro de decisión (ADR, por sus siglas en inglés) es una página breve que deja constancia de qué se decidió y por qué; GitHub es el sitio donde se guarda el kit; README es el texto que presenta el kit; la guía de implementación explica cómo construir el kit desde cero; la integración continua revisa automáticamente el trabajo del equipo cada vez que alguien envía un cambio.</p>
+<p class="mut">Necesitas Python y una carpeta para los registros. Los ejemplos del kit son inventados.</p>
+<p class="mut"><strong>Palabras que aparecen aquí:</strong> un registro de decisión (ADR, por sus siglas en inglés) es una página breve que guarda qué se decidió y por qué. GitHub es el sitio donde se guarda el kit. El repositorio es la carpeta del kit en ese sitio. Claude Code y Codex son programas de IA que trabajan en tu computadora cuando se lo pides. El README es el texto que presenta el kit. La guía de implementación te muestra cómo construir el kit desde cero, paso a paso. La integración continua revisa automáticamente el trabajo del equipo cada vez que alguien envía un cambio.</p>
 <h2 style="margin-top:44px">La idea detrás del kit</h2>
-<p class="sub">Con la IA, escribir código cuesta cada vez menos, pero tomar buenas decisiones sigue costando. Esa es la idea de partida, no el resultado de una medición. Para quien diseña el sistema, sigue siendo necesario tomar decisiones y recordar por qué las tomó. El registro sirve para eso. El kit no evalúa si una decisión es buena. Se asegura de que quede por escrito, con alternativas, y de que alguien la revise a tiempo.</p>
-<p class="analogia"><b>Como en el día a día:</b> el plano de una casa. Otro equipo puede rehacer la obra, pero sin el plano nadie sabe por qué esa pared está ahí y alguien puede derribarla por error.</p>
+<p class="sub">Con la IA, escribir código cuesta cada vez menos. Tomar buenas decisiones sigue costando. Es un argumento sin cifras que lo midan. Quien diseña el sistema sigue teniendo que decidir y recordar por qué tomó cada decisión. Para eso sirve el registro. El kit no evalúa si una decisión es buena. Se asegura de que quede por escrito, de que incluya alternativas y de que alguien la revise a tiempo.</p>
+<p class="analogia"><b>Como en el día a día:</b> piensa en el plano de una casa. Otro equipo puede rehacer la obra. Sin el plano, nadie sabe por qué esa pared está ahí y alguien puede tirarla por error.</p>
 </div></div></section>
 
 <section id="quem"><div class="wrap">
@@ -368,46 +368,46 @@
 <hr class="risco"/>
 <p class="kicker">Cómo funciona</p>
 <h2>Cómo funciona Decisão que Sobrevive en 3 pasos</h2>
-<p class="sub">Escribes la decisión y lees el aviso. El resto tarda menos de un segundo.</p>
+<p class="sub">Escribes la decisión y lees el aviso. El resto toma menos de un segundo.</p>
 <div class="passos">
 <article class="passo">
-<header><span class="n">1</span><h3>Registras la decisión y explicas por qué</h3></header>
+<header><span class="n">1</span><h3>Registras la decisión y explicas por qué la tomaste</h3></header>
 <div class="quem"><span class="tag">Tú</span><p>Pides un registro nuevo. Ya viene numerado y con una plantilla. Escribes el contexto, qué decidiste, qué alternativas descartaste y qué cambia con esa decisión.</p></div>
-<p class="porque"><span>Por qué</span> Lo primero que se olvida es el motivo de la decisión. Anotarlo ese mismo día toma cinco minutos. Olvidarlo puede costar una semana de discusión.</p>
+<p class="porque"><span>Por qué</span> El motivo de la decisión es lo primero que se pierde. Si lo anotas ese día, te toma cinco minutos. Si lo olvidas, puede costarte una semana de discusión.</p>
 </article>
 <article class="passo">
 <header><span class="n">2</span><h3>El programa revisa la carpeta de registros</h3></header>
-<div class="quem"><span class="tag prog">El programa</span><p>Lee todos los registros y señala los problemas: un campo vacío, falta de alternativas, una situación inventada, un reemplazo sin el registro original o una decisión aceptada hace tiempo que sigue sin revisarse.</p></div>
-<p class="porque"><span>Por qué</span> Una regla escrita y probada siempre avisa con el mismo criterio, sin depender de que alguien se acuerde de revisar.</p>
+<div class="quem"><span class="tag prog">El programa</span><p>Lee todos los registros y señala los problemas: un campo vacío, la falta de alternativas, un estado inventado, una sustitución sin el registro original o una decisión que se aceptó hace mucho y sigue sin revisarse.</p></div>
+<p class="porque"><span>Por qué</span> Una regla escrita y probada genera avisos con el mismo criterio cada vez, sin depender de que alguien se acuerde de revisar.</p>
 </article>
 <article class="passo">
 <header><span class="n">3</span><h3>Lees el aviso y decides</h3></header>
-<div class="quem"><span class="tag prog">El programa</span><p>Indica en qué archivo está cada problema. Si encuentra alguno, termina con un error para que el equipo pueda bloquear el cambio. También genera el índice de todas las decisiones.</p></div>
-<div class="quem"><span class="tag">Tú</span><p>Corriges el registro, revisas la decisión anterior o la marcas como reemplazada. El kit te indica cómo registrarla. La decisión queda en tus manos.</p></div>
-<p class="porque"><span>Por qué</span> Un aviso solo sirve si alguien actúa. La decisión sigue en manos de quien conoce el sistema.</p>
+<div class="quem"><span class="tag prog">El programa</span><p>Muestra cada problema junto con el nombre del archivo. Si encuentra alguno, avisa que la revisión falló para que el equipo pueda bloquear el cambio. También genera el índice de todas las decisiones.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Corriges el registro, revisas una decisión anterior o la marcas como sustituida. El kit te indica cómo dejar constancia. La decisión queda en tus manos.</p></div>
+<p class="porque"><span>Por qué</span> Para que un aviso sirva, alguien tiene que actuar. La decisión sigue en manos de quien conoce el sistema.</p>
 </article>
 </div>
 </div></section>
 
 <section id="jeitos"><div class="wrap">
 <p class="kicker">Los 4 escalones</p>
-<h2>Del registro al argumento: cuatro habilidades para decidir cómo se diseña un sistema</h2>
-<p class="sub">Quien decide cómo se diseña un sistema necesita cuatro habilidades. Cada animación muestra una de ellas con el ejemplo de Cantinho, una tienda ficticia, y explica cómo la ayuda el kit. Los números y los nombres son inventados.</p>
+<h2>Del registro al argumento: cuatro habilidades para decidir cómo se construye un sistema</h2>
+<p class="sub">Quien decide cómo se construye un sistema necesita cuatro habilidades. Cada animación muestra una de ellas con el ejemplo de Cantinho, una tienda ficticia, y lo que el kit hace por ella. Los números y los nombres son inventados.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>Ejemplo: decisión 0001 de Cantinho</span><button data-btn="" type="button">Pausar</button></div>
 <table class="mini"><thead><tr><th>Parte del registro</th><th>Qué dice</th></tr></thead><tbody>
-<tr data-at="1"><td>Contexto</td><td>pedidos e inventario en dos sistemas, con conteos distintos</td></tr>
+<tr data-at="1"><td>Contexto</td><td>los pedidos y el inventario están en dos sistemas y los conteos no coinciden</td></tr>
 <tr data-at="2"><td>Decisión</td><td>una sola base de datos, en la misma transacción</td></tr>
-<tr data-at="3"><td>Alternativas</td><td>sincronizar de noche o usar un servicio separado</td></tr>
+<tr data-at="3"><td>Alternativas</td><td>sincronizar de noche o usar un servicio aparte</td></tr>
 </tbody></table>
-<p class="ver bom" data-at="4">La decisión 0001 queda en el índice como aceptada, con fecha y responsable.</p></div>
+<p class="ver bom" data-at="4">El registro 0001 se agrega al índice como aceptado, con fecha y responsable.</p></div>
 <div class="jl-txt">
 <p class="num">Escalón 1</p>
 <h3>Ver el sistema completo y registrar la decisión</h3>
 <p class="bom">La decisión y sus motivos quedan por escrito para que el equipo los entienda dentro de un año.</p>
-<p>Mirar el sistema completo, identificar qué necesita y comparar los costos de cada opción solo sirve si queda por escrito. El kit crea un registro numerado a partir de una plantilla y arma un índice con todos los registros. Cuando cambia una decisión, el nuevo registro indica cuál reemplaza.</p>
-<p class="analogia"><b>Como en el día a día:</b> el cuaderno de obra. Quien llega después puede leer qué se decidió y por qué, sin tener que adivinar.</p>
+<p>Pensar en el sistema completo, identificar qué necesita y sopesar los costos solo sirve si lo dejas por escrito. El kit usa una plantilla para crear el registro numerado y arma un índice con todos los registros. Cuando cambia una decisión, el registro nuevo indica a cuál reemplaza.</p>
+<p class="analogia"><b>Como en el día a día:</b> la bitácora de obra. Quien llega después puede leer qué se decidió y por qué.</p>
 <ul class="chips"><li>registro numerado</li><li>plantilla de una página</li><li>índice</li></ul>
 </div>
 </article>
@@ -422,26 +422,26 @@
 <div class="jl-txt">
 <p class="num">Escalón 2</p>
 <h3>Proteger el sistema</h3>
-<p class="bom">Una decisión mal documentada, sin alternativas ni revisión, facilita que la IA y el equipo se equivoquen sin querer.</p>
-<p>Dejar que la IA decida sin límites claros es arriesgado. El kit no evalúa a la IA, pero exige que cada registro diga qué alternativas se descartaron y cuándo se revisará la decisión. Así, quien haga la verificación, sea una persona o un programa, tiene una referencia antes de hacer cambios.</p>
-<p class="analogia"><b>Como en el día a día:</b> la alarma del auto. No maneja por ti, pero suena si dejaste una puerta abierta.</p>
+<p class="bom">Una decisión mal documentada, sin alternativas ni revisión, facilita que la IA y el equipo cometan errores.</p>
+<p>Dejar que la IA decida sin tener claros sus límites es un riesgo. El kit no evalúa a la IA. Exige que cada registro indique qué alternativas se descartaron y cuándo se revisará la decisión. Así, tanto una persona como un programa tienen qué consultar antes de hacer cambios.</p>
+<p class="analogia"><b>Como en el día a día:</b> la alarma del auto. Suena cuando dejas una puerta abierta.</p>
 <ul class="chips"><li>falta un campo</li><li>sin alternativas</li><li>sin revisión</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>Ejemplo: tres equipos, una carpeta de decisiones</span><button data-btn="" type="button">Pausar</button></div>
+<div class="scan" data-cena="4"><div class="ctl"><span>Ejemplo: tres equipos y una carpeta de decisiones</span><button data-btn="" type="button">Pausar</button></div>
 <table class="mini"><thead><tr><th>Equipo</th><th>Qué envía</th></tr></thead><tbody>
 <tr data-at="1"><td>Pedidos</td><td>registro 0011, completo</td></tr>
-<tr data-at="2"><td>Tienda</td><td>registro 0012, dice que reemplaza al 0019, que no existe</td></tr>
+<tr data-at="2"><td>Tienda</td><td>registro 0012, que dice reemplazar al 0019, que no existe</td></tr>
 <tr data-at="3"><td>Entregas</td><td>registro 0013, completo</td></tr>
 </tbody></table>
-<p class="ver ruim" data-at="4">La verificación automática solo bloquea el 0012. Los demás pasan.</p></div>
+<p class="ver ruim" data-at="4">La verificación automática bloquea solo el 0012. Los demás pasan.</p></div>
 <div class="jl-txt">
 <p class="num">Escalón 3</p>
 <h3>Mantener a varios equipos en el mismo rumbo</h3>
-<p class="bom">El equipo puede consultar el registro sin volver a explicar la decisión en cada reunión. La verificación bloquea los registros que no cumplen los requisitos.</p>
-<p>Para que varios equipos avancen en el mismo rumbo sin tener que hablar todo el tiempo, hace falta una referencia común. Pon la carpeta de registros en el repositorio compartido y ejecuta la verificación en la integración continua. El programa devuelve un error si detecta un problema. El cambio queda bloqueado hasta que se corrija el registro.</p>
-<p class="analogia"><b>Como en el día a día:</b> la señal de tránsito. Todos siguen la misma regla sin ponerse de acuerdo con cada conductor.</p>
+<p class="bom">El equipo puede consultar la decisión en el registro sin repetirla en una reunión. La verificación bloquea los registros que no cumplen el formato.</p>
+<p>Para que varios equipos avancen con los mismos criterios sin hablar todo el tiempo, hace falta una fuente común. Pon la carpeta de registros en el repositorio compartido y ejecuta la verificación como parte de la integración continua. Si hay un problema, el programa avisa y bloquea el cambio hasta que se corrija el registro.</p>
+<p class="analogia"><b>Como en el día a día:</b> la señal de tránsito. Todos los conductores siguen la misma regla sin tener que ponerse de acuerdo entre ellos.</p>
 <ul class="chips"><li>carpeta compartida</li><li>verificación automática</li><li>bloquea el cambio</li></ul>
 </div>
 </article>
@@ -449,16 +449,16 @@
 <div class="scan" data-cena="4"><div class="ctl"><span>Ejemplo: alguien cuestiona la decisión 0004</span><button data-btn="" type="button">Pausar</button></div>
 <table class="mini"><thead><tr><th>Pregunta</th><th>Dónde está la respuesta</th></tr></thead><tbody>
 <tr data-at="1"><td>"¿Por qué no mantener la cola?"</td><td>Contexto: falló dos veces en un mes</td></tr>
-<tr data-at="2"><td>"¿Y un servicio administrado?"</td><td>Alternativas: un costo mensual adicional</td></tr>
-<tr data-at="3"><td>"¿Qué perdemos?"</td><td>Consecuencias: el aviso puede tardar hasta un minuto más</td></tr>
+<tr data-at="2"><td>"¿Y un servicio administrado?"</td><td>Alternativas: un nuevo costo mensual</td></tr>
+<tr data-at="3"><td>"¿Qué perdemos?"</td><td>Consecuencias: el aviso puede llegar hasta un minuto tarde</td></tr>
 </tbody></table>
-<p class="ver bom" data-at="4">La defensa ya estaba escrita cuando hicieron la pregunta.</p></div>
+<p class="ver bom" data-at="4">Los argumentos ya estaban por escrito antes de la pregunta.</p></div>
 <div class="jl-txt">
 <p class="num">Escalón 4</p>
 <h3>Defender lo que decidiste</h3>
-<p class="bom">Si dejaste por escrito las alternativas y las consecuencias, puedes responder en un minuto con el registro en la mano.</p>
-<p>Defender una decisión es explicar por qué se descartaron las otras alternativas y qué se aceptó perder. Para eso están esos dos campos del registro. El kit verifica que ambos tengan contenido. Evaluar si el argumento convence queda en manos de tu equipo y de ti.</p>
-<p class="analogia"><b>Como en el día a día:</b> la factura. Si alguien pregunta qué se compró y cuánto costó, el papel tiene la respuesta.</p>
+<p class="bom">Si registraste las alternativas y las consecuencias, puedes responder en un minuto con el texto a la mano.</p>
+<p>Defender una decisión es explicar por qué se descartaron las otras alternativas y qué se aceptó perder. Para eso sirven esos dos campos del registro. El kit verifica que ambos estén completos. Evaluar si el argumento es bueno queda en manos de tu equipo y en las tuyas.</p>
+<p class="analogia"><b>Como en el día a día:</b> la factura. Si alguien pregunta qué se compró y cuánto costó, la respuesta está en el papel.</p>
 <ul class="chips"><li>alternativas</li><li>consecuencias</li><li>responsable</li></ul>
 </div>
 </article>
@@ -467,8 +467,8 @@
 <table class="tabela">
 <thead><tr><th></th><th>1. Registrar</th><th>2. Proteger</th><th>3. Varios equipos</th><th>4. Defender</th></tr></thead>
 <tbody>
-<tr><th>Lo que hace el kit</th><td>crea el registro y el índice</td><td>señala qué falta y qué necesita revisión</td><td>verifica la carpeta compartida y bloquea cambios si hay errores</td><td>exige que las alternativas y las consecuencias queden por escrito</td></tr>
-<tr><th>Lo que sigue dependiendo de ti</th><td>elegir y escribir bien</td><td>decidir qué puede hacer la IA</td><td>acordar reglas entre los equipos</td><td>saber defender una decisión</td></tr>
+<tr><th>Qué hace el kit</th><td>crea el registro y el índice</td><td>señala qué falta y qué necesita revisión</td><td>verifica la carpeta compartida y bloquea los cambios si hay errores</td><td>exige que las alternativas y las consecuencias queden por escrito</td></tr>
+<tr><th>Qué sigue en tus manos</th><td>elegir y escribir con claridad</td><td>decidir qué puede hacer la IA</td><td>acordar reglas entre los equipos</td><td>saber argumentar</td></tr>
 </tbody>
 </table>
 </div>
@@ -524,7 +524,7 @@
 <div class="bloco">
 <h3>Necesitas</h3>
 <ul class="lista sim">
-<li><div><strong>Una computadora con Python 3.12.</strong><span>Python es el lenguaje en el que se escribió el kit. En Linux casi siempre viene instalado. En Mac y Windows quizá tengas que instalarlo. Tu IA puede hacerlo si le das permiso. El kit solo se probó con Python 3.12 en Linux el 21 de diciembre de 2026. Las versiones más recientes deberían funcionar, aunque todavía no se han probado.</span></div></li>
+<li><div><strong>Una computadora con Python 3.9 o una versión más reciente.</strong><span>Python es el lenguaje en el que se escribió el kit. En Linux casi siempre viene instalado. En Mac y Windows puede que tengas que instalarlo. Tu IA puede hacerlo si le das permiso. El kit solo se probó con Python 3.12 en Linux, el 21 de diciembre de 2026. Las demás versiones no se probaron.</span></div></li>
 <li><div><strong>Una carpeta para los registros.</strong><span>Cada decisión se guarda en un archivo de texto numerado. El kit crea la carpeta y los archivos por ti.</span></div></li>
 <li><div><strong>Nada más.</strong><span>No necesitas internet, una cuenta ni un servicio de pago. El kit es gratis.</span></div></li>
 </ul>
@@ -532,9 +532,9 @@
 <div class="bloco">
 <h3>El kit no promete</h3>
 <ul class="lista">
-<li><div><strong>Que tus decisiones sean buenas.</strong><span>Solo verifica que estén por escrito y al día.</span></div></li>
-<li><div><strong>Funcionar con un equipo real.</strong><span>Solo se probó con ejemplos ficticios y casos escritos a mano.</span></div></li>
-<li><div><strong>Reemplazar la conversación del equipo.</strong><span>El registro ayuda a recordar por qué se tomó una decisión. Los desacuerdos se resuelven en equipo.</span></div></li>
+<li><div><strong>Que tus decisiones sean buenas.</strong><span>Solo comprueba que estén por escrito y al día.</span></div></li>
+<li><div><strong>Funcionar con un equipo real.</strong><span>El kit solo se probó con ejemplos ficticios y casos escritos a mano.</span></div></li>
+<li><div><strong>Reemplazar la conversación del equipo.</strong><span>El registro ayuda a recordar por qué se tomó una decisión. No resuelve los desacuerdos.</span></div></li>
 </ul>
 </div>
 </div>
@@ -580,12 +580,12 @@
 <p class="kicker">Medido</p>
 <h2>Verificado con pruebas</h2>
 <div class="numeros">
-<div class="numero"><b>16 de 16</b><span>pruebas automáticas superadas el 21 de diciembre de 2026. Verifican cada regla de la especificación, la creación y el reemplazo de registros, el índice, el aviso por comando y el ejemplo completo.</span></div>
-<div class="numero"><b>6 de 6</b><span>problemas que el ejemplo ficticio genera a propósito en seis registros, uno de cada tipo. Una prueba aparte cubre el séptimo tipo, el número repetido.</span></div>
-<div class="numero"><b>0</b><span>mediciones sobre la idea de que escribir código se volvió barato y tomar decisiones se volvió caro. La idea se presenta como un argumento.</span></div>
-<div class="numero"><b>0</b><span>pruebas con un equipo real. El kit se probó solo con ejemplos escritos a mano.</span></div>
+<div class="numero"><b>16 de 16</b><span>pruebas automáticas superadas el 21 de diciembre de 2026. Cubren cada regla de la especificación, la creación y el reemplazo de registros, el índice, el aviso por comando y el ejemplo completo.</span></div>
+<div class="numero"><b>6 en 5</b><span>problemas que el ejemplo ficticio genera a propósito en 5 de los 6 registros, uno de cada tipo. El sexto registro está completo. Una prueba aparte cubre el séptimo tipo, el número repetido.</span></div>
+<div class="numero"><b>0</b><span>mediciones sobre la idea de que ahora escribir código cuesta poco y tomar decisiones cuesta mucho. La idea se presenta como un argumento.</span></div>
+<div class="numero"><b>0</b><span>pruebas con un equipo real. El kit se probó únicamente con ejemplos escritos a mano.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Fuentes: pruebas en la carpeta tests del kit. Este kit no es oficial de ninguna empresa.</p>
+<p class="sub" style="font-size:.93rem">Las fuentes son las pruebas de la carpeta tests del kit. Este kit es independiente de cualquier empresa.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">

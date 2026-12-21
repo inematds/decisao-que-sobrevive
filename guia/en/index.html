@@ -331,17 +331,17 @@
 
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">In one sentence</p>
-<p class="frase"><strong>You'll record every important decision about your system and why you made it. You'll get an alert when a decision record is incomplete, has no alternatives, or is overdue for review.</strong> This free kit gives you three things:</p>
+<p class="frase"><strong>You’ll record every important decision about your system and why you made it. You’ll get an alert when a record is incomplete, has no alternative, or is too old.</strong> This free kit gives you three things:</p>
 <ul class="tres-j">
-<li>the decision record: a numbered, one-page template for the context, decision, alternatives, and consequences;</li>
-<li>the checker: it flags incomplete decision records, decisions with no alternatives, replacements marked incorrectly, and old decisions that haven't been reviewed;</li>
-<li>the index: a list of every decision with its number, title, status, and date.</li>
+<li>the record: a numbered, one-page template for the context, decision, alternatives, and consequences;</li>
+<li>the check: flags incomplete records, decisions without alternatives, records incorrectly marked as replaced, and old decisions that haven’t been reviewed;</li>
+<li>the index: a list of all decisions with their numbers, titles, statuses, and dates.</li>
 </ul>
-<p class="mut">You'll need Python and a folder for your decision records. The examples in the kit are fictional.</p>
-<p class="mut"><strong>Terms you'll see here:</strong> an architecture decision record (ADR) is a short page that captures what you decided and why. GitHub is the website that hosts the kit. The README introduces the kit. The playbook shows you how to build it from scratch. Continuous integration automatically checks the team's work whenever someone submits a change.</p>
+<p class="mut">You’ll need Python and a folder for your records. The kit comes with made-up examples.</p>
+<p class="mut"><strong>Terms you’ll see here:</strong> An architecture decision record (ADR) is a short page that captures what you decided and why. GitHub is the website that hosts the kit, and the repository is the kit’s folder on GitHub. Claude Code and Codex are AI programs that work on your computer when you ask them to. The README introduces the kit. The playbook walks you through building the kit from scratch. Continuous integration runs checks automatically whenever someone on the team submits a change.</p>
 <h2 style="margin-top:44px">The idea behind the kit</h2>
-<p class="sub">AI keeps making it cheaper to write code, while good decisions still take time and effort. That's the argument, and it hasn't been measured. When you design a system, you still have to make decisions and remember why you made them. A decision record helps you remember. The kit leaves the judgment to you. It makes sure you write down each decision and its alternatives and that someone reviews it before it gets stale.</p>
-<p class="analogia"><b>Like in everyday life:</b> think of a house blueprint. Another crew can redo the work. Without the blueprint, they might not know why a wall is there and tear it down by mistake.</p>
+<p class="sub">AI has made writing code cheaper, while making good decisions still takes effort. That’s the argument behind the kit. Making decisions and remembering why you made them are still part of designing a system. A record helps you remember. The kit checks that you write down each decision, include the alternatives, and review it before it gets too old. You judge whether it’s a good decision.</p>
+<p class="analogia"><b>Like in everyday life:</b> Think of a house plan. If another crew comes in to redo the work without the plan, they may knock down a wall by mistake because they don’t know why it’s there.</p>
 </div></div></section>
 
 <section id="quem"><div class="wrap">
@@ -372,18 +372,18 @@
 <div class="passos">
 <article class="passo">
 <header><span class="n">1</span><h3>You record the decision and why you made it</h3></header>
-<div class="quem"><span class="tag">You</span><p>Request a new record. It comes with a number and a template. Write down the context, what you decided, the alternatives you ruled out, and what changes as a result.</p></div>
-<p class="porque"><span>Why</span> The reason is the first thing people forget. Writing it down that day takes five minutes. Forgetting it can cost you a week of debate.</p>
+<div class="quem"><span class="tag">You</span><p>Ask for a new decision record. It comes with a number and a template. Write down the context, what you decided, which alternatives you ruled out, and what changes as a result.</p></div>
+<p class="porque"><span>Why</span> The reason is the first thing people forget. Writing it down that day takes five minutes. Forgetting it can cost you a week of discussion.</p>
 </article>
 <article class="passo">
-<header><span class="n">2</span><h3>The program checks the records folder</h3></header>
-<div class="quem"><span class="tag prog">The program</span><p>It reads every record and flags problems. A field may be blank, a record may list no alternatives, or a status may be invalid. It also flags replacements without an original record and decisions that were accepted long ago and still need review.</p></div>
-<p class="porque"><span>Why</span> Once a rule is written and tested, the program checks for the same problem every time. Nobody has to remember to look.</p>
+<header><span class="n">2</span><h3>The program checks the decision records folder</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>It reads every decision record and flags problems like blank fields, missing alternatives, invalid statuses, replacements with no original decision record, and decisions that were accepted long ago and are overdue for review.</p></div>
+<p class="porque"><span>Why</span> A rule you write and test flags the same problems every time, even if nobody remembers to check.</p>
 </article>
 <article class="passo">
-<header><span class="n">3</span><h3>You read the warning and decide</h3></header>
-<div class="quem"><span class="tag prog">The program</span><p>It lists each problem with the file name. If it finds a problem, it exits with an error so the team can block a change. It also creates an index of all decisions.</p></div>
-<div class="quem"><span class="tag">You</span><p>Fix the record, review the old decision, or mark it as replaced. The kit checks how the decision is recorded. You make the call.</p></div>
+<header><span class="n">3</span><h3>You read the warning and decide what to do</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>It lists each problem with its file name. If it finds any problems, it reports that the check failed so the team can block the change. It also creates an index of all decisions.</p></div>
+<div class="quem"><span class="tag">You</span><p>Fix the decision record, review an older decision, or mark it as replaced. The kit guides you through the process. You make the decision.</p></div>
 <p class="porque"><span>Why</span> A warning only helps if someone acts on it. The decision stays with the people who know the system.</p>
 </article>
 </div>
@@ -391,13 +391,13 @@
 
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 4 steps</p>
-<h2>From recording a decision to defending it: four skills for shaping a system</h2>
-<p class="sub">Deciding how to build a system takes four skills. Each animation shows one skill and how the kit helps Cantinho, a fictional store. The numbers and names are made up.</p>
+<h2>Four skills for making system decisions and defending them</h2>
+<p class="sub">If you decide how a system is built, you need four skills. Each animation shows one of them using Cantinho, a fictional store, and shows how the kit helps. The numbers and names are made up.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>Example: Cantinho’s decision 0001</span><button data-btn="" type="button">Pause</button></div>
 <table class="mini"><thead><tr><th>Part of the record</th><th>What it says</th></tr></thead><tbody>
-<tr data-at="1"><td>Context</td><td>orders and inventory are in separate systems, and the counts don’t match</td></tr>
+<tr data-at="1"><td>Context</td><td>orders and inventory are in two systems with different counts</td></tr>
 <tr data-at="2"><td>Decision</td><td>use one database and update both in the same transaction</td></tr>
 <tr data-at="3"><td>Alternatives</td><td>sync overnight or use a separate service</td></tr>
 </tbody></table>
@@ -405,70 +405,70 @@
 <div class="jl-txt">
 <p class="num">Step 1</p>
 <h3>See the whole system and record the decision</h3>
-<p class="bom">Write down what you decided and why, so the team can understand it a year from now.</p>
-<p>Look at the whole system, figure out what it needs, and weigh the costs. Write it down so others can use it. The kit creates a numbered record from a template and builds an index of all the records. When a decision changes, the new record says which one it replaces.</p>
-<p class="analogia"><b>Like in everyday life:</b> think of a construction log. Anyone who joins the job later can look up what was decided and why.</p>
+<p class="bom">Write down the decision and why you made it so the team can understand it a year from now.</p>
+<p>Look at the whole system, figure out what it needs, and weigh the costs. That work helps the team later if you write it down. The kit uses a template to create a numbered record and builds an index of all the records. When a decision changes, the new record says which one it replaces.</p>
+<p class="analogia"><b>Like in everyday life:</b> a construction log. Anyone who comes later can read what was decided and why.</p>
 <ul class="chips"><li>numbered record</li><li>one-page template</li><li>index</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>Example: Cantinho’s decision records folder</span><button data-btn="" type="button">Pause</button></div>
+<div class="scan" data-cena="4"><div class="ctl"><span>Example: Cantinho’s records folder</span><button data-btn="" type="button">Pause</button></div>
 <table class="mini"><thead><tr><th>Record</th><th>What the check finds</th></tr></thead><tbody>
-<tr data-at="1"><td>0002 notification queue</td><td>alternatives: "None."</td></tr>
-<tr data-at="2"><td>0003 token-based login</td><td>"approved" is an invalid status, and the owner is missing</td></tr>
+<tr data-at="1"><td>0002 notification queue</td><td>the alternatives field says "None."</td></tr>
+<tr data-at="2"><td>0003 token-based login</td><td>invalid status ("approved"), missing owner</td></tr>
 <tr data-at="3"><td>0006 email provider</td><td>accepted 304 days ago and still awaiting review</td></tr>
 </tbody></table>
-<p class="ver ruim" data-at="4">Five of the six sample records have problems on purpose.</p></div>
+<p class="ver ruim" data-at="4">Five of the six example records have problems on purpose.</p></div>
 <div class="jl-txt">
 <p class="num">Step 2</p>
 <h3>Protect the system</h3>
-<p class="bom">A poorly documented decision with no alternatives or review makes it easy for the AI and the team to make mistakes.</p>
-<p>It’s risky to let the AI make decisions without clear limits. The kit requires each record to say which alternatives were ruled out and when the decision will be reviewed. That gives people and automated tools something to check before making changes.</p>
-<p class="analogia"><b>Like in everyday life:</b> your car chimes when you leave a door open.</p>
+<p class="bom">When a decision record skips alternatives and review, the AI and the team are more likely to make mistakes.</p>
+<p>It’s risky to let the AI make decisions before you set clear limits on what it can do. The kit requires each record to say which alternatives were ruled out and when the decision will be reviewed. Anyone checking the decision, whether it’s a person or a program, can use that record before making changes.</p>
+<p class="analogia"><b>Like in everyday life:</b> a car alarm. It beeps when you leave a door open.</p>
 <ul class="chips"><li>missing field</li><li>no alternatives</li><li>no review</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>Example: three teams share one decision records folder</span><button data-btn="" type="button">Pause</button></div>
-<table class="mini"><thead><tr><th>Team</th><th>What it submits</th></tr></thead><tbody>
-<tr data-at="1"><td>Orders</td><td>record 0011, complete</td></tr>
+<div class="scan" data-cena="4"><div class="ctl"><span>Example: three teams, one records folder</span><button data-btn="" type="button">Pause</button></div>
+<table class="mini"><thead><tr><th>Team</th><th>What they submit</th></tr></thead><tbody>
+<tr data-at="1"><td>Orders</td><td>record 0011 is complete</td></tr>
 <tr data-at="2"><td>Store</td><td>record 0012 says it replaces 0019, which doesn’t exist</td></tr>
-<tr data-at="3"><td>Delivery</td><td>record 0013, complete</td></tr>
+<tr data-at="3"><td>Delivery</td><td>record 0013 is complete</td></tr>
 </tbody></table>
-<p class="ver ruim" data-at="4">The automated check blocks only 0012. The other records pass.</p></div>
+<p class="ver ruim" data-at="4">The automated check blocks only 0012. The others pass.</p></div>
 <div class="jl-txt">
 <p class="num">Step 3</p>
-<h3>Keep several teams on the same track</h3>
-<p class="bom">Teams can look up the decision whenever they need it. The automated check blocks records that don’t follow the required format.</p>
-<p>Several teams can make changes consistently when they have one place to look up decisions. Put the decision records folder in the shared repository and run the automated check as part of continuous integration. The program exits with an error if it finds a problem. The change stays blocked until someone fixes the record.</p>
-<p class="analogia"><b>Like in everyday life:</b> a road sign gives every driver the same rule to follow.</p>
+<h3>Keep multiple teams on the same track</h3>
+<p class="bom">The team can read the decision in the record. The automated check blocks records that fail to meet the requirements.</p>
+<p>Give teams one place to look up decisions so they can stay in sync without constant meetings. Put the records folder in the shared repository and run the automated check as part of continuous integration. The program reports any failure and blocks the change until someone fixes the record.</p>
+<p class="analogia"><b>Like in everyday life:</b> a traffic sign. Every driver can see and follow the same rule.</p>
 <ul class="chips"><li>shared folder</li><li>automated check</li><li>blocks the change</li></ul>
 </div>
 </article>
 <article class="jeito-l">
 <div class="scan" data-cena="4"><div class="ctl"><span>Example: someone questions decision 0004</span><button data-btn="" type="button">Pause</button></div>
 <table class="mini"><thead><tr><th>Question</th><th>Where to find the answer</th></tr></thead><tbody>
-<tr data-at="1"><td>"Why not keep the queue?"</td><td>Context: it went down twice in one month</td></tr>
-<tr data-at="2"><td>"What about a managed service?"</td><td>Alternatives: an added monthly cost</td></tr>
-<tr data-at="3"><td>"What do we give up?"</td><td>Consequences: notifications can arrive up to one minute late</td></tr>
+<tr data-at="1"><td>"Why not keep the queue?"</td><td>Context shows it went down twice in one month</td></tr>
+<tr data-at="2"><td>"What about a managed service?"</td><td>Alternatives lists a new monthly cost</td></tr>
+<tr data-at="3"><td>"What do we give up?"</td><td>Consequences lists a notification delay of up to one minute</td></tr>
 </tbody></table>
-<p class="ver bom" data-at="4">The reasons were already on record when the question came up.</p></div>
+<p class="ver bom" data-at="4">The reasons were on record before anyone asked.</p></div>
 <div class="jl-txt">
 <p class="num">Step 4</p>
 <h3>Defend your decision</h3>
-<p class="bom">With the alternatives and consequences on record, you can answer in a minute and point to what you wrote.</p>
-<p>To defend a decision, explain why you ruled out the other options and what you agreed to give up. The record has a field for each. The kit checks that both fields are filled in. You and your team decide whether the reasoning holds up.</p>
-<p class="analogia"><b>Like in everyday life:</b> a receipt shows what you bought and how much you paid.</p>
+<p class="bom">When you write down the alternatives and consequences, you can pull up the record and answer in a minute.</p>
+<p>To defend a decision, explain why you ruled out the other options and what you agreed to give up. The record has a field for each. The kit checks that both fields contain text. You and your team judge how well the reasoning holds up.</p>
+<p class="analogia"><b>Like in everyday life:</b> a receipt. If someone asks what you bought and how much it cost, the receipt has the answer.</p>
 <ul class="chips"><li>alternatives</li><li>consequences</li><li>owner</li></ul>
 </div>
 </article>
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>1. Record</th><th>2. Protect</th><th>3. Coordinate teams</th><th>4. Defend</th></tr></thead>
+<thead><tr><th></th><th>1. Record decisions</th><th>2. Protect the system</th><th>3. Align teams</th><th>4. Defend decisions</th></tr></thead>
 <tbody>
-<tr><th>What the kit does</th><td>creates the record and index</td><td>flags missing fields and overdue reviews</td><td>checks the shared folder and blocks changes with errors</td><td>requires written alternatives and consequences</td></tr>
-<tr><th>What’s still up to you</th><td>make the decision and write it clearly</td><td>decide what the AI can do</td><td>agree on rules across teams</td><td>explain your reasoning</td></tr>
+<tr><th>What the kit does</th><td>creates the record and the index</td><td>flags missing information and overdue reviews</td><td>checks the shared folder and blocks changes that fail the check</td><td>requires written alternatives and consequences</td></tr>
+<tr><th>What you still do</th><td>make the decision and write it clearly</td><td>decide what the AI can do</td><td>agree on rules across teams</td><td>explain your reasoning</td></tr>
 </tbody>
 </table>
 </div>
@@ -522,19 +522,19 @@
 <h2>What you need and what the kit doesn’t promise</h2>
 <div class="duas">
 <div class="bloco">
-<h3>You need</h3>
+<h3>What you need</h3>
 <ul class="lista sim">
-<li><div><strong>A computer with Python 3.12.</strong><span>The kit is written in Python. Most Linux computers already have Python. On a Mac or Windows computer, your AI can install it if needed, with your permission. The kit was tested with Python 3.12 on Linux on December 21, 2026. Newer versions will probably work, though they haven’t been tested.</span></div></li>
-<li><div><strong>A folder for your records.</strong><span>Each decision is saved in a numbered text file. The kit creates the folder and files for you.</span></div></li>
-<li><div><strong>That’s all.</strong><span>You can use the kit for free and offline, with no account or paid service.</span></div></li>
+<li><div><strong>A computer with Python 3.9 or later.</strong><span>Python is the language the kit is written in. It usually comes with Linux. On Mac or Windows, you may need to install it. Your AI can do that with your permission. The kit was tested only with Python 3.12 on Linux on December 21, 2026. Other versions haven’t been tested.</span></div></li>
+<li><div><strong>A folder for your records.</strong><span>Each decision goes in a numbered text file. The kit creates the folder and files for you.</span></div></li>
+<li><div><strong>Nothing else.</strong><span>You don’t need internet access, an account, or a paid service. The kit is free.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
 <h3>What the kit doesn’t promise</h3>
 <ul class="lista">
-<li><div><strong>That your decisions are sound.</strong><span>It only checks that they’re written down and up to date.</span></div></li>
-<li><div><strong>That it will work for a real team.</strong><span>It was tested only with fictional examples and test cases written by hand.</span></div></li>
-<li><div><strong>That it can replace a team conversation.</strong><span>A record helps you remember why you made a decision. Your team still has to work through disagreements.</span></div></li>
+<li><div><strong>That your decisions are good.</strong><span>It only checks whether they’re written down and up to date.</span></div></li>
+<li><div><strong>That it will work for a real team.</strong><span>It was tested only with fictional examples and manually written test cases.</span></div></li>
+<li><div><strong>That it can replace team discussions.</strong><span>A record helps you remember why you made a decision. It can’t resolve disagreements.</span></div></li>
 </ul>
 </div>
 </div>
@@ -578,14 +578,14 @@
 
 <section id="prova"><div class="wrap">
 <p class="kicker">Measured</p>
-<h2>Verified by tests</h2>
+<h2>What the tests verified</h2>
 <div class="numeros">
-<div class="numero"><b>16 out of 16</b><span>automated tests passed on December 21, 2026. They cover every rule in the specification, record creation and replacement, the index, the warning shown by the command, and the full example.</span></div>
-<div class="numero"><b>6 out of 6</b><span>issues deliberately built into the fictional example, one of each type across six records. A separate test covers the seventh type, a duplicate number.</span></div>
-<div class="numero"><b>0</b><span>measurements of the idea that writing code has become cheap and making decisions has become costly. The page presents this idea as an argument.</span></div>
-<div class="numero"><b>0</b><span>tests with a real team. The kit was tested only with handwritten examples.</span></div>
+<div class="numero"><b>16 out of 16</b><span>automated tests passed on December 21, 2026. They check every rule in the specification, how records are created and replaced, the index, the warning for each command, and the full example.</span></div>
+<div class="numero"><b>6 in 5</b><span>issues deliberately built into 5 of the 6 records in the fictional example. Each issue is a different type, and the sixth record is complete. A separate test covers the seventh type, a duplicate number.</span></div>
+<div class="numero"><b>0</b><span>measurements of the idea that code has become cheap and decisions have become expensive. The page presents this idea as an argument.</span></div>
+<div class="numero"><b>0</b><span>tests with a real team. The kit was tested using only hand-written examples.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Sources: the tests in the kit’s tests folder. This kit is unofficial and has no company affiliation.</p>
+<p class="sub" style="font-size:.93rem">Sources: the kit’s tests folder. This kit is an independent project.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
