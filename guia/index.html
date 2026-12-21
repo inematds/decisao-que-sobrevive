@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decisão que Sobrevive: pare de achar que escrever código é o difícil</title>
+<meta name="description" content="A IA escreve código cada vez mais barato. O que continua caro é decidir bem e fazer a decisão sobreviver ao tempo. O Decisão que Sobrevive cria o registro da decisão com o porquê, confere se está completo e avisa quando falta algo. Exemplos fictícios.">
+<meta property="og:title" content="Decisão que Sobrevive: registre a decisão com o porquê">
+<meta property="og:description" content="Um kit que cria registros de decisão, confere se estão completos e em dia e gera o índice. Exemplos fictícios. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/decisao-que-sobrevive/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/decisao-que-sobrevive/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/decisao-que-sobrevive/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/decisao-que-sobrevive/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.mini{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}
+.mini th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);text-align:left;padding:4px 8px;border-bottom:1px solid var(--line)}
+.mini td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.scan .ver{margin:10px 0 0;font-weight:600}
+.scan .ver.ruim{color:#ef4444}
+.scan .ver.bom{color:var(--amb)}
+.scan [data-at]{opacity:.12;transition:opacity .4s}
+.scan [data-at].on{opacity:1}
+@media (prefers-reduced-motion:reduce){.scan [data-at]{opacity:1;transition:none}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🧭 Decisão que Sobrevive</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">4 degraus</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Decisão que Sobrevive</span> <span class="esp">Registro de decisão, com conferência</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">A IA escreve o código.</span> <span class="l">Decidir bem continua caro.</span> <span class="l">Registre o porquê da decisão.</span></span>
+</h1>
+<p class="lead">Pare de achar que escrever código é a parte difícil. Sem registro, ninguém lembra por que o sistema é assim, e o time, ou a IA, desfaz a decisão sem querer. O Decisão que Sobrevive cria o registro, confere se está completo e avisa quando falta algo. Os exemplos são fictícios.</p>
+</div>
+<figure class="f2"><img alt="Banner do Decisão que Sobrevive" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#jeitos">Ver os 4 degraus</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e aberto. O kit roda no seu computador, sem internet e sem inteligência artificial; uma IA só ajuda você a instalar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Exemplos fictícios. O kit confere a forma do registro, não se a decisão é boa.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>16 testes passando, escritos a partir de uma especificação de uma página.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Cavalo de xadrez de pé entre peças caídas, uma jogada bem decidida" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você vai registrar cada decisão importante do seu sistema com o porquê, e receber um aviso quando um registro está incompleto, sem alternativa ou velho demais.</strong> Este kit gratuito traz três coisas:</p>
+<ul class="tres-j">
+<li>o registro: um modelo de uma página, numerado, com contexto, decisão, alternativas e consequências;</li>
+<li>a conferência: aponta registro incompleto, decisão sem alternativa, substituição mal marcada e decisão antiga sem revisão;</li>
+<li>o índice: uma lista com número, título, situação e data de todas as decisões.</li>
+</ul>
+<p class="mut">Precisa de Python e de uma pasta para os registros. Os exemplos que acompanham o kit são inventados.</p>
+<p class="mut"><strong>Palavras que aparecem aqui:</strong> registro de decisão (em inglês, ADR) é uma página curta que guarda o que foi decidido e por quê; GitHub é o site onde o kit fica guardado; README é o texto de apresentação do kit; playbook é o passo a passo para construir o kit do zero; integração contínua é o robô que confere o trabalho do time toda vez que alguém envia uma mudança.</p>
+<h2 style="margin-top:44px">A ideia por trás</h2>
+<p class="sub">O argumento é este: escrever código ficou cada vez mais barato com a IA, e as boas decisões continuam caras. Isso é um argumento, não um número medido. O que o kit faz com ele é prático: decidir e lembrar por que decidiu é o trabalho que sobra para quem desenha o sistema, e lembrar é o que um registro faz. O kit não mede se uma decisão é boa; ele garante que ela esteja escrita, com alternativas, e que alguém olhe de novo antes de ficar velha.</p>
+<p class="analogia"><b>Como no dia a dia:</b> a planta de uma casa. A obra pode ser refeita por outra equipe, mas sem a planta ninguém sabe por que a parede está ali, e alguém a derruba por engano.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Líder técnico numa sala de reunião com diagramas ao fundo" class="quem-img" height="507" loading="lazy" src="assets/quem-lider.jpg" width="760"/>
+<h3>Você lidera o time e responde pelo rumo do sistema</h3>
+<p>Você decide, e daqui a seis meses ninguém se lembra por quê. Quer deixar o porquê escrito e saber quando uma decisão ficou velha.</p>
+<p class="usa">Usa: o registro, a conferência e o índice</p></article>
+<article class="pub"><img alt="Desenvolvedora no home office com código na tela" class="quem-img" height="507" loading="lazy" src="assets/quem-dev.jpg" width="760"/>
+<h3>Você desenvolve com IA e quer que ela respeite o que foi decidido</h3>
+<p>A IA escreve rápido, mas não sabe o que o time já descartou. Um registro curto mostra a ela, e a você, o que vale e por que.</p>
+<p class="usa">Usa: o registro e a conferência</p></article>
+<article class="pub"><img alt="Gestora de produto num escritório com anotações" class="quem-img" height="507" loading="lazy" src="assets/quem-produto.jpg" width="760"/>
+<h3>Você cuida do produto e precisa entender o porquê das escolhas técnicas</h3>
+<p>Você não escreve código, mas precisa saber o que foi decidido, o que custou e o que ainda pode mudar. O índice e as consequências respondem.</p>
+<p class="usa">Usa: o índice e a seção de consequências</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Cartões com as etapas do registro de decisão" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>Como o Decisão que Sobrevive funciona, em 3 passos</h2>
+<p class="sub">Você escreve a decisão e lê o aviso. O resto leva menos de um segundo.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Você registra a decisão com o porquê</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Pede um registro novo, que já vem numerado e com o modelo. Escreve o contexto, o que decidiu, as alternativas que descartou e o que muda por causa disso.</p></div>
+<p class="porque"><span>Por quê</span> O porquê é a parte que se perde primeiro. Escrito no dia, custa cinco minutos; esquecido, custa uma semana de discussão.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>O programa confere a pasta de registros</h3></header>
+<div class="quem"><span class="tag prog">O programa</span><p>Lê todos os registros e aponta o que falta: campo vazio, nenhuma alternativa, situação inventada, substituição sem registro de origem, decisão aceita há muito tempo sem revisão.</p></div>
+<p class="porque"><span>Por quê</span> Uma regra escrita e testada avisa sempre, no mesmo critério, sem depender de alguém lembrar de olhar.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Você lê o aviso e decide</h3></header>
+<div class="quem"><span class="tag prog">O programa</span><p>Lista cada problema com o nome do arquivo e sai com erro se houver algum, para que o time possa travar uma mudança. Também gera o índice de todas as decisões.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Corrige o registro, revisa a decisão velha ou marca a antiga como substituída. O kit aponta a forma; quem decide é você.</p></div>
+<p class="porque"><span>Por quê</span> Um aviso sem uma pessoa para agir não muda nada. A decisão continua com quem conhece o sistema.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Os 4 degraus</p>
+<h2>Do registro ao argumento: quatro habilidades de quem decide o sistema</h2>
+<p class="sub">Quem decide como um sistema é feito precisa de quatro habilidades. Cada animação mostra uma delas com o exemplo fictício de uma loja, a Cantinho, e o que o kit faz por ela. Os números e nomes são inventados.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Exemplo: decisão 0001 da Cantinho</span><button data-btn="" type="button">Pausar</button></div>
+<table class="mini"><thead><tr><th>Parte do registro</th><th>O que diz</th></tr></thead><tbody>
+<tr data-at="1"><td>Contexto</td><td>pedidos e estoque em dois sistemas, contagem diferente</td></tr>
+<tr data-at="2"><td>Decisão</td><td>um banco só, na mesma transação</td></tr>
+<tr data-at="3"><td>Alternativas</td><td>sincronizar à noite; serviço separado</td></tr>
+</tbody></table>
+<p class="ver bom" data-at="4">0001 entra no índice: aceita, com data e responsável.</p></div>
+<div class="jl-txt">
+<p class="num">Degrau 1</p>
+<h3>Ver o sistema inteiro e registrar</h3>
+<p class="bom">A decisão fica escrita, com o porquê, para o time entender daqui a um ano.</p>
+<p>Pensar o sistema todo, levantar o que ele precisa e escolher entre custos só ajuda se ficar anotado. O kit cria o registro numerado a partir de um modelo e monta o índice de todos eles. Quando uma decisão muda, o registro novo diz qual antigo ele substitui.</p>
+<p class="analogia"><b>Como no dia a dia:</b> o caderno de obra. Quem chega depois lê o que foi decidido e por quê, em vez de adivinhar.</p>
+<ul class="chips"><li>registro numerado</li><li>modelo de uma página</li><li>índice</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Exemplo: a pasta de registros da Cantinho</span><button data-btn="" type="button">Pausar</button></div>
+<table class="mini"><thead><tr><th>Registro</th><th>O que a conferência acha</th></tr></thead><tbody>
+<tr data-at="1"><td>0002 fila de avisos</td><td>alternativas: "Nenhuma."</td></tr>
+<tr data-at="2"><td>0003 login por token</td><td>situação "aprovada" não existe; falta o responsável</td></tr>
+<tr data-at="3"><td>0006 provedor de e-mail</td><td>aceita há 304 dias, sem revisão</td></tr>
+</tbody></table>
+<p class="ver ruim" data-at="4">Cinco dos seis registros do exemplo têm defeito, de propósito.</p></div>
+<div class="jl-txt">
+<p class="num">Degrau 2</p>
+<h3>Proteger o sistema</h3>
+<p class="bom">Decisão jogada, sem alternativa e sem revisão, é onde a IA e o time erram sem querer.</p>
+<p>Deixar a IA decidir sem saber o que ela pode e o que não pode fazer é risco. O kit não avalia a IA, mas obriga cada decisão a dizer o que foi descartado e quando será revista. Isso dá a quem confere, gente ou robô, onde se apoiar antes de mexer.</p>
+<p class="analogia"><b>Como no dia a dia:</b> o alarme do carro. Ele não dirige por você, mas apita quando a porta ficou aberta.</p>
+<ul class="chips"><li>campo faltando</li><li>sem alternativa</li><li>sem revisão</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Exemplo: três times, uma pasta de decisões</span><button data-btn="" type="button">Pausar</button></div>
+<table class="mini"><thead><tr><th>Time</th><th>Envia</th></tr></thead><tbody>
+<tr data-at="1"><td>Pedidos</td><td>registro 0011, completo</td></tr>
+<tr data-at="2"><td>Loja</td><td>registro 0012, diz que substitui o 0019, que não existe</td></tr>
+<tr data-at="3"><td>Entrega</td><td>registro 0013, completo</td></tr>
+</tbody></table>
+<p class="ver ruim" data-at="4">A conferência automática barra só o 0012. Os outros entram.</p></div>
+<div class="jl-txt">
+<p class="num">Degrau 3</p>
+<h3>Manter vários times no mesmo rumo</h3>
+<p class="bom">Em vez de repetir a decisão em reunião, o time lê o registro e a conferência barra o que foge da forma.</p>
+<p>Fazer vários times evoluírem de forma consistente sem falar com todos o tempo todo exige uma fonte comum. Ponha a pasta de registros no repositório compartilhado e rode a conferência na integração contínua. O programa sai com erro quando há problema, e a mudança não entra até o registro ser corrigido.</p>
+<p class="analogia"><b>Como no dia a dia:</b> a placa de trânsito. Ninguém combina com cada motorista, mas todos seguem a mesma regra.</p>
+<ul class="chips"><li>pasta compartilhada</li><li>conferência automática</li><li>barra a mudança</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Exemplo: alguém questiona a decisão 0004</span><button data-btn="" type="button">Pausar</button></div>
+<table class="mini"><thead><tr><th>Pergunta</th><th>Onde está a resposta</th></tr></thead><tbody>
+<tr data-at="1"><td>"Por que não manter a fila?"</td><td>Contexto: caiu duas vezes no mês</td></tr>
+<tr data-at="2"><td>"E um serviço gerenciado?"</td><td>Alternativas: custo mensal novo</td></tr>
+<tr data-at="3"><td>"O que a gente perde?"</td><td>Consequências: aviso com até um minuto de atraso</td></tr>
+</tbody></table>
+<p class="ver bom" data-at="4">A defesa já estava escrita antes da pergunta.</p></div>
+<div class="jl-txt">
+<p class="num">Degrau 4</p>
+<h3>Defender o que decidiu</h3>
+<p class="bom">Quem registrou as alternativas e as consequências responde em um minuto, com o texto na mão.</p>
+<p>Defender uma decisão é explicar por que as outras opções ficaram de fora e o que se aceitou perder. Os dois campos do registro existem para isso. O kit confere que não estão vazios; se o argumento é bom, quem avalia é você e o seu time.</p>
+<p class="analogia"><b>Como no dia a dia:</b> a nota fiscal. Quando alguém pergunta o que foi comprado e por quanto, o papel responde.</p>
+<ul class="chips"><li>alternativas</li><li>consequências</li><li>responsável</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>1. Registrar</th><th>2. Proteger</th><th>3. Vários times</th><th>4. Defender</th></tr></thead>
+<tbody>
+<tr><th>O que o kit faz</th><td>cria o registro e o índice</td><td>aponta o que falta e o que está velho</td><td>confere a pasta compartilhada e barra</td><td>exige alternativas e consequências escritas</td></tr>
+<tr><th>O que continua com você</th><td>escolher e escrever bem</td><td>decidir o que a IA pode fazer</td><td>combinar regras entre os times</td><td>saber argumentar</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Duas perguntas antes de confiar</h2>
+<div class="questao">
+<h3 class="q-tit">1. O kit sabe se a minha decisão é boa?</h3>
+<p class="sub">Não. Ele confere a forma do registro, não o conteúdo. Um registro bem preenchido com uma decisão ruim passa na conferência.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que ele faz</h3>
+<p>Garante que a decisão esteja escrita, com contexto, alternativas e consequências, que tenha dono e data, e que alguém a revise de tempos em tempos.</p>
+<p class="medido">Os registros ficam em arquivos de texto, na sua pasta, nada vai para a internet.</p>
+</div>
+<div class="bloco">
+<h3>O que ele não faz</h3>
+<p>Não lê o seu código, não sabe se a decisão foi seguida e não avalia se o argumento é bom.</p>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o corretor ortográfico. Ele acha a palavra errada, mas não sabe se a ideia é boa.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit">2. O código ficou mesmo barato e a decisão cara?</h3>
+<p class="sub">É um argumento, e o guia o apresenta como tal. Muita gente que programa com IA vê o código aparecer mais rápido, enquanto escolher entre caminhos continua pedindo conversa e critério. Não há medição aqui; o kit não depende de você concordar.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que vale mesmo sem concordar</h3>
+<ul class="lista sim">
+<li><div><strong>Lembrar o porquê</strong><span>qualquer sistema com mais de uma pessoa esquece o motivo das escolhas.</span></div></li>
+<li><div><strong>Saber o que foi descartado</strong><span>para não repetir uma discussão resolvida.</span></div></li>
+<li><div><strong>Dar contexto à IA</strong><span>um registro curto serve de leitura para quem entra no projeto, gente ou máquina.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que o kit não resolve</h3>
+<ul class="lista">
+<li><div><strong>Reunião e governança</strong><span>combinar quem decide o quê continua sendo conversa.</span></div></li>
+<li><div><strong>Segurança do sistema</strong><span>o kit não testa vulnerabilidade nem limita o que a IA faz.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> a receita da família. A comida pode ser feita por outra pessoa, mas o segredo escrito evita que o sabor mude sem ninguém perceber.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Para usar o kit</p>
+<h2>O que você precisa ter, e o que o kit não promete</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>Um computador com Python 3.12.</strong><span>Python é a linguagem em que o kit foi escrito. Quase sempre já vem no Linux; no Mac e no Windows pode ser preciso instalar, e a sua IA faz isso com o seu sim. Foi testado só com o 3.12, em Linux, em 21/12/2026; versões mais novas devem servir, mas não foram testadas.</span></div></li>
+<li><div><strong>Uma pasta para os registros.</strong><span>Cada decisão é um arquivo de texto numerado. O kit cria a pasta e os arquivos para você.</span></div></li>
+<li><div><strong>Nada mais.</strong><span>Sem internet, sem conta, sem serviço pago. O kit é grátis.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O kit não promete</h3>
+<ul class="lista">
+<li><div><strong>Que as suas decisões são boas.</strong><span>Ele só confere se estão escritas e em dia.</span></div></li>
+<li><div><strong>Funcionar em equipe real.</strong><span>Foi testado apenas com os exemplos fictícios e casos escritos à mão.</span></div></li>
+<li><div><strong>Substituir a conversa do time.</strong><span>Registro ajuda a lembrar o porquê; não resolve discordância.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Abra o Claude Code ou o Codex numa pasta sua. Não tem nenhum dos dois? Peça a quem cuida do seu computador para seguir os passos do README; o resultado é o mesmo.</p></li>
+<li><p>Cole o pedido. A IA lê o kit e explica, em linguagem simples, o que ele faz e o que não faz.</p></li>
+<li><p>Diga sim. Depois leia o resultado da conferência do exemplo e peça para registrar a sua primeira decisão real.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/decisao-que-sobrevive (o README, a SPEC.md e o adr.py). Me explique em linguagem simples o que o kit faz e o que ele não faz. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e me mostre que passaram, depois rode a conferência dos registros de exemplo e me explique cada aviso. Em seguida me ajude a registrar a minha primeira decisão real de arquitetura, com contexto, decisão, alternativas consideradas e consequências, numa pasta minha de decisões. Se eu quiser mudar uma regra, mude primeiro a SPEC.md, depois o teste, depois o código.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer ver sem instalar?</h3><p class="mut">Os quatro degraus acima mostram o exemplo do kit passo a passo. Uma versão online não existe.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: você baixa o repositório. O repositório é <a href="https://github.com/inematds/decisao-que-sobrevive" target="_blank" rel="noopener">github.com/inematds/decisao-que-sobrevive</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/decisao-que-sobrevive/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/decisao-que-sobrevive/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Veja o projeto em vídeo</h2>
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Conferido nos testes</h2>
+<div class="numeros">
+<div class="numero"><b>16 de 16</b><span>testes automáticos passando em 21/12/2026: cada regra da especificação, a criação e a substituição de registro, o índice, o aviso por comando e o exemplo completo.</span></div>
+<div class="numero"><b>6 de 6</b><span>problemas que o exemplo fictício produz em seis registros, um de cada tipo, de propósito. O sétimo tipo, número repetido, é coberto por um teste à parte.</span></div>
+<div class="numero"><b>0</b><span>medições sobre a ideia de que o código ficou barato e a decisão cara. É um argumento, apresentado como argumento.</span></div>
+<div class="numero"><b>0</b><span>testes em equipe real. O kit foi provado só com exemplos escritos à mão.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fontes: testes na pasta tests do kit. Este kit não é oficial de nenhuma empresa.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Preciso programar?</summary><p>Para rodar o exemplo, não: a sua IA faz com o seu sim. Para escrever os registros, basta saber escrever; são páginas de texto.</p></details>
+<details><summary>Custa alguma coisa?</summary><p>O kit é grátis e aberto e roda sem internet. Se você usar a IA para rodar, ela trabalha pela sua assinatura do Claude ou do Codex.</p></details>
+<details><summary>Isso é o mesmo que documentar o sistema?</summary><p>Não. Documentação conta como o sistema é. O registro conta por que ele ficou assim, e o que foi descartado. É a parte que mais se perde.</p></details>
+<details><summary>Funciona com o que já tenho?</summary><p>Se você já tem registros em páginas de texto, o kit lê os que seguem o modelo dele. Os outros precisam de pequenos ajustes nos campos.</p></details>
+<details><summary>Como o time inteiro usa?</summary><p>Ponha a pasta de registros no repositório comum e peça à integração contínua para rodar a conferência. Se ela acusar problema, a mudança não entra. O README mostra o passo.</p></details>
+<details><summary>Como mudo uma regra?</summary><p>Edite primeiro a SPEC.md, depois o teste correspondente, depois o código. O playbook mostra um exemplo.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Daqui a seis meses, alguém vai saber por que o seu sistema é assim?</h2>
+<p>O kit Decisão que Sobrevive é grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#jeitos">Ver os 4 degraus</a></div>
+<p class="tresv"><a href="https://github.com/inematds/decisao-que-sobrevive/blob/main/README.md" target="_blank" rel="noopener">README</a> · <a href="https://github.com/inematds/decisao-que-sobrevive/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a> · <a href="https://github.com/inematds/decisao-que-sobrevive" target="_blank" rel="noopener">O kit no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Decisão que Sobrevive · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/decisao-que-sobrevive" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='decisao-que-sobrevive-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
