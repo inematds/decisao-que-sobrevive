@@ -32,6 +32,26 @@ Download https://github.com/inematds/decisao-que-sobrevive, run the tests and th
 | the decision was accepted more than N days ago and has not been reviewed | `sem_revisao` | yes |
 | the same number appears in two files | `numero_duplicado` | yes |
 
+## What’s in the kit
+
+This kit helps you record every important decision about your system and why you made it. Every time you run the check, it alerts you if a record is incomplete or too old. Here’s what you get:
+
+**The main pieces**
+
+- **[Decision record creator](adr.py)**: creates a numbered, dated page with space for the context, decision, alternatives, and consequences.
+- **[Replacing a decision](adr.py)**: marks the old decision as replaced and links the two records by number when you record the new decision.
+- **[Decision record check](adr.py)**: flags blank fields, missing alternatives, invalid statuses, duplicate numbers, incorrectly marked replacements, and overdue reviews.
+- **[Automatic alerts](adr.py)**: runs a command you choose for each problem the check finds, such as adding it to a list.
+- **[Decision index](adr.py)**: builds a table of every decision in the folder with its number, title, status, and date.
+- **[Review deadline](config.json)**: sets how many days an accepted decision can go without review. The default is 180 days, and you can change it.
+
+**What’s included**
+
+- **[Example records](exemplo/decisoes)**: shows six made-up records, one complete and five with deliberate problems, so you can see what the check flags.
+- **[Playbook (in Portuguese)](PLAYBOOK.md)**: walks you through building the kit from scratch, with ready-to-use prompts for your AI and a check at each step.
+- **[Written rules (in Portuguese)](SPEC.md)**: describes each problem the check flags and gives you a starting point for changing or adding rules.
+- **[Tests](tests/test_adr.py)**: uses 17 automated tests to verify that the rules and the program’s commands work as described.
+
 ## The process from start to finish
 
 1. ⚙️ Download the kit: `git clone https://github.com/inematds/decisao-que-sobrevive && cd decisao-que-sobrevive`

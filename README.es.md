@@ -32,6 +32,26 @@ Descarga https://github.com/inematds/decisao-que-sobrevive, ejecuta las pruebas 
 | decisión aceptada hace más de N días y todavía sin revisar | `sem_revisao` | sí |
 | el mismo número aparece en dos archivos | `numero_duplicado` | sí |
 
+## Qué incluye el kit
+
+Este kit te ayuda a registrar cada decisión importante de tu sistema y explicar por qué la tomaste. Cada vez que revisas los registros, te avisa si alguno está incompleto o lleva demasiado tiempo sin revisarse. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Creación de registros](adr.py)**: crea una página numerada, con fecha y espacio para el contexto, la decisión, las alternativas y las consecuencias.
+- **[Sustitución de una decisión anterior](adr.py)**: marca la decisión anterior como sustituida y vincula los dos registros por su número cuando registras la nueva decisión.
+- **[Verificación de los registros](adr.py)**: detecta campos vacíos, decisiones sin alternativas, estados inválidos, números repetidos, reemplazos mal indicados y decisiones que llevan demasiado tiempo sin revisarse.
+- **[Aviso automático](adr.py)**: ejecuta un comando que tú eliges por cada problema que detecta la verificación, por ejemplo, para anotarlo en una lista.
+- **[Índice de las decisiones](adr.py)**: genera una tabla con el número, el título, el estado y la fecha de todas las decisiones de la carpeta.
+- **[Plazo de revisión](config.json)**: fija en 180 días el plazo para revisar una decisión aceptada y te permite cambiarlo.
+
+**Qué más incluye el kit**
+
+- **[Ejemplo listo para usar](exemplo/decisoes)**: muestra seis registros inventados, uno completo y cinco con errores intencionales para que veas cómo funciona la verificación.
+- **[Guía de implementación (en portugués)](PLAYBOOK.md)**: te muestra cómo construir el kit desde cero, paso a paso, con instrucciones listas para darle a tu IA y una verificación en cada etapa.
+- **[Reglas por escrito (en portugués)](SPEC.md)**: describe cada problema que señala la verificación y te da una base para cambiar las reglas o crear otras.
+- **[Pruebas](tests/test_adr.py)**: comprueba con 17 pruebas automáticas que las reglas y los comandos del programa funcionan como se describe.
+
 ## El proceso, de principio a fin
 
 1. ⚙️ Descargar: `git clone https://github.com/inematds/decisao-que-sobrevive && cd decisao-que-sobrevive`

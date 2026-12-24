@@ -32,6 +32,26 @@ Baixe https://github.com/inematds/decisao-que-sobrevive, rode os testes e a conf
 | decisão aceita há mais de N dias sem revisão | `sem_revisao` | sim |
 | mesmo número em dois arquivos | `numero_duplicado` | sim |
 
+## O que vem no kit
+
+Este kit serve para guardar cada decisão importante do seu sistema com o porquê e avisar, a cada conferência, quando um registro está incompleto ou velho demais. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Criador de registros](adr.py)**: cria uma página numerada, com data e espaço para contexto, decisão, alternativas e consequências.
+- **[Troca de decisão antiga](adr.py)**: marca a decisão antiga como substituída e liga uma à outra pelo número quando você registra a nova.
+- **[Conferência dos registros](adr.py)**: aponta campo vazio, falta de alternativa, situação inválida, número repetido, troca mal marcada e falta de revisão.
+- **[Aviso automático](adr.py)**: roda um comando seu para cada problema achado na conferência, como anotar numa lista.
+- **[Índice das decisões](adr.py)**: monta uma tabela com número, título, situação e data de todas as decisões da pasta.
+- **[Prazo de revisão](config.json)**: define quantos dias uma decisão aceita pode ficar sem revisão. Vem com 180, e você pode mudar.
+
+**O que vem junto**
+
+- **[Exemplo pronto](exemplo/decisoes)**: mostra seis registros inventados: um completo e cinco com defeitos de propósito, para ver a conferência agir.
+- **[Playbook](PLAYBOOK.md)**: ensina a construir o kit do zero, passo a passo, com pedidos prontos para a sua IA e uma checagem em cada etapa.
+- **[Regras por escrito](SPEC.md)**: descreve cada situação que a conferência aponta e serve de base para você mudar ou criar regras.
+- **[Testes](tests/test_adr.py)**: confere com 17 testes automáticos se as regras e os comandos do programa funcionam como descrito.
+
 ## O processo, do início ao fim
 
 1. ⚙️ Baixar: `git clone https://github.com/inematds/decisao-que-sobrevive && cd decisao-que-sobrevive`
