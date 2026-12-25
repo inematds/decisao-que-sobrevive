@@ -32,6 +32,13 @@ Baixe https://github.com/inematds/decisao-que-sobrevive, rode os testes e a conf
 | decisão aceita há mais de N dias sem revisão | `sem_revisao` | sim |
 | mesmo número em dois arquivos | `numero_duplicado` | sim |
 
+## Quanto custa
+
+O guia e o kit são grátis, e o programa roda no seu computador sem IA e sem cobrança por uso. Se você preferir pedir à sua IA que instale e ajude a escrever, ela gasta o limite da assinatura que você já tem. Confira o preço do plano no site oficial.
+
+- **🧠 IA:** Opcional: baixa o kit, roda o exemplo e ajuda a escrever a sua decisão. Gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Cria os registros, confere se estão completos e em dia e monta o índice. Roda em Python, sem gastar IA.
+
 ## O que vem no kit
 
 Este kit serve para guardar cada decisão importante do seu sistema com o porquê e avisar, a cada conferência, quando um registro está incompleto ou velho demais. Para isso, você recebe:

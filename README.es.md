@@ -32,6 +32,13 @@ Descarga https://github.com/inematds/decisao-que-sobrevive, ejecuta las pruebas 
 | decisión aceptada hace más de N días y todavía sin revisar | `sem_revisao` | sí |
 | el mismo número aparece en dos archivos | `numero_duplicado` | sí |
 
+## Cuánto cuesta
+
+La guía y el kit son gratis, y el programa funciona en tu computadora sin IA y sin cobro por uso. Si prefieres pedirle a tu IA que lo instale y te ayude a escribir, ella gasta el límite de la suscripción que ya tienes. Consulta el precio del plan en el sitio oficial.
+
+- **🧠 IA:** Opcional: descarga el kit, ejecuta el ejemplo y te ayuda a escribir tu decisión. Gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** Crea los registros, comprueba que estén completos y al día y arma el índice. Funciona en Python, sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a registrar cada decisión importante de tu sistema y explicar por qué la tomaste. Cada vez que revisas los registros, te avisa si alguno está incompleto o lleva demasiado tiempo sin revisarse. Para eso, recibes lo siguiente:

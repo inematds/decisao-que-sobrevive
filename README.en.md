@@ -32,6 +32,13 @@ Download https://github.com/inematds/decisao-que-sobrevive, run the tests and th
 | the decision was accepted more than N days ago and has not been reviewed | `sem_revisao` | yes |
 | the same number appears in two files | `numero_duplicado` | yes |
 
+## How much it costs
+
+The guide and the kit are free, and the program runs on your computer without AI and with no usage fees. If you'd rather ask your AI to install it and help you write, it uses the limit of the subscription you already have. Check the plan's price on the official website.
+
+- **🧠 AI:** Optional: downloads the kit, runs the example, and helps you write your decision. Uses your plan's limit.
+- **⚙️ Software, no AI:** Creates the records, checks that they're complete and up to date, and builds the index. Runs in Python, without using AI.
+
 ## What’s in the kit
 
 This kit helps you record every important decision about your system and why you made it. Every time you run the check, it alerts you if a record is incomplete or too old. Here’s what you get:
